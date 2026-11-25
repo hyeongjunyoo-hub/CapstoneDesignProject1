@@ -1,0 +1,16 @@
+{
+  "generator": "Built-in image_gen",
+  "mode": "reference-based texture generation",
+  "references": {
+    "007": "deepcreature_007/previews/after_opaque.png",
+    "002": "deepcreature_002/previews/after_opaque.png"
+  },
+  "assets": {
+    "007": "Pattern007_CellVeins_v1.png",
+    "002": "Pattern002_GoldVeins_v1.png"
+  },
+  "prompts": {
+    "007": "Use case: style-transfer. Asset type: a production-ready square, seamless repeating base-color skin texture for an Unreal Engine creature material, 1024 x 1024. Transform the reference into a FLAT texture plate by extracting and expanding ONLY the cobalt blue carapace's organic polygon-cell and fine vein motif. Fill the entire square edge to edge with a continuous dark cobalt/indigo and cyan membrane surface crossed by delicate ice-blue/ivory interconnected veins. Roughly 6-9 varied irregular polygon cells across the tile, with sparse much finer branching capillaries inside. Preserve the reference's blue and cool pale vein palette and organic thin line character. The texture must repeat seamlessly left/right and top/bottom. Orthographic flat unlit albedo-like color, uniform detail and contrast across the square. No creature body or outline, no fins or limbs, no UV islands or cutouts, no black empty space, no transparent pixels, no gray background, no border, no text, no watermark, no perspective, no specular hotspot, no lighting gradient, no cast shadows and no painted bloom. This is a reusable skin pattern, not an illustration or 3D render.",
+    "002": "Use case: style-transfer. Asset type: a production-ready square seamless repeating BASE COLOR membrane-skin texture for an Unreal Engine creature material, 1024 x 1024. Transform the reference into a flat texture plate by extracting and expanding ONLY its dark petrol-teal fin membranes, fine warm ivory/gold vein filaments, and restrained warm bone/beige accents. Fill the ENTIRE square edge to edge with a continuous dense but elegant organic web of slender branching capillaries, a few sweeping slightly parallel ivory-gold primary veins, finer feathered subdivisions and sparse tiny pearl-like nodules at junctions. Preserve the reference's natural deep teal and pale warm gold/ivory palette. Vein structure must be irregular and delicate, noticeably finer and more directional than a large polygon-shell pattern. Seamless repeat across all four borders, no prominent single center or central stem. Flat uniform unlit albedo-like texture with detailed membranes; no highlights or painted bloom, no shadows, no perspective. No creature body, head, eyes, fins or limbs, no botanical leaf silhouette, no UV islands, no cutouts, no blank black regions, no transparency, no gray background, no border, no text and no watermark. This is one reusable full-frame skin-pattern tile, not an illustration or UV atlas."
+  }
+}
