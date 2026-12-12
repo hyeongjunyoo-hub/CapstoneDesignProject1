@@ -42,6 +42,14 @@
 				"Win64",
 				"Linux"
 			]
+		},
+		{
+			"Name": "CreatureExhibitMotion",
+			"Enabled": true
+		},
+		{
+			"Name": "PythonScriptPlugin",
+			"Enabled": true
 		}
 	]
 }

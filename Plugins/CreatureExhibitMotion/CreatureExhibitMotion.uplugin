@@ -1,0 +1,23 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "1.0",
+	"FriendlyName": "Creature Exhibit Motion",
+	"Description": "Editable creature paths for the three-wall exhibit.",
+	"Category": "Exhibit",
+	"CreatedBy": "",
+	"CreatedByURL": "",
+	"DocsURL": "",
+	"MarketplaceURL": "",
+	"SupportURL": "",
+	"EngineVersion": "5.8.0",
+	"CanContainContent": false,
+	"Installed": true,
+	"Modules": [
+		{
+			"Name": "CreatureExhibitMotion",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		}
+	]
+}
