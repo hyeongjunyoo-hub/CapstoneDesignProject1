@@ -1,0 +1,11 @@
+{
+  "01_Footballfish": {"path_shape":"ORBIT","wall_center_cm":0,"wall_width_cm":700,"wall_mid_height_cm":16,"wall_height_cm":42,"view_distance_cm":460,"depth_swing_cm":165,"loop_seconds":48,"max_pitch":12,"bank_degrees":4},
+  "02_Dumbo": {"path_shape":"ORBIT","wall_center_cm":-76,"wall_width_cm":78,"wall_mid_height_cm":13,"wall_height_cm":17,"view_distance_cm":340,"depth_swing_cm":80,"loop_seconds":21,"max_pitch":0,"bank_degrees":0},
+  "03_AlienFish": {"path_shape":"FIGURE_EIGHT","wall_center_cm":126,"wall_width_cm":310,"wall_mid_height_cm":-14,"wall_height_cm":35,"view_distance_cm":435,"depth_swing_cm":160,"loop_seconds":35,"max_pitch":12,"bank_degrees":3},
+  "04_JellyfishMoon": {"path_shape":"VERTICAL_BOB","wall_center_cm":48,"wall_width_cm":0,"wall_mid_height_cm":27,"wall_height_cm":20,"view_distance_cm":380,"depth_swing_cm":0,"loop_seconds":3.433333333333333,"max_pitch":0,"bank_degrees":0},
+  "05_DeepCreature_002": {"path_shape":"FLOOR_CRAWL","wall_center_cm":-180,"wall_width_cm":150,"wall_mid_height_cm":-58,"wall_height_cm":0,"view_distance_cm":390,"depth_swing_cm":100,"loop_seconds":36,"max_pitch":0,"bank_degrees":0},
+  "06_DeepCreature_006": {"path_shape":"FIGURE_EIGHT","wall_center_cm":25,"wall_width_cm":500,"wall_mid_height_cm":5,"wall_height_cm":65,"view_distance_cm":540,"depth_swing_cm":205,"loop_seconds":44,"max_pitch":18,"bank_degrees":5},
+  "07_DeepCreature_007": {"path_shape":"ORBIT","wall_center_cm":-62,"wall_width_cm":125,"wall_mid_height_cm":-34,"wall_height_cm":22,"view_distance_cm":410,"depth_swing_cm":135,"loop_seconds":27,"max_pitch":10,"bank_degrees":2},
+  "08_DeepCreature_008": {"path_shape":"ORBIT","wall_center_cm":0,"wall_width_cm":870,"wall_mid_height_cm":4,"wall_height_cm":46,"view_distance_cm":520,"depth_swing_cm":235,"loop_seconds":58,"max_pitch":15,"bank_degrees":9},
+  "deepcreature_011": {"path_shape":"ORBIT","wall_center_cm":0,"wall_width_cm":900,"wall_mid_height_cm":10,"wall_height_cm":32,"view_distance_cm":1100,"depth_swing_cm":1400,"loop_seconds":92,"max_pitch":0,"bank_degrees":3}
+}

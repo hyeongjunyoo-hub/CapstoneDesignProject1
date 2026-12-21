@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="0.001% · 아직 이름 없는 것들. 생물 9종의 부위, 네 가지 무늬, 제자리 유영과 공간 이동을 탐색하세요.">
+  <title>생물 탐색 · 0.001%</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">THINGS YET UNNAMED</p>
+      <h1>하나의 생물, 여러 빛의 가능성.</h1>
+      <p class="intro">생물을 선택하고 부위와 무늬, 움직임을 살펴보세요.</p>
+    </header>
+    <div id="creatures" class="creatures" aria-label="생물 선택"></div>
+    <section class="explorer" aria-labelledby="creature-name">
+      <div class="specimen-header">
+        <h2 id="creature-name"></h2>
+        <div class="modes" role="group" aria-label="보기 방식">
+          <button type="button" data-mode="looks" aria-pressed="true">무늬 4종</button>
+          <button type="button" data-mode="regions" aria-pressed="false">부위 구분</button>
+          <button type="button" data-mode="motion" aria-pressed="false">움직임</button>
+        </div>
+      </div>
+      <div class="viewer-layout">
+        <div class="stage">
+          <img id="specimen" alt="" decoding="async">
+          <p id="image-status" role="status"></p>
+          <p class="stage-label" id="stage-label"></p>
+        </div>
+        <aside>
+          <p id="section-label" class="eyebrow"></p>
+          <h3 id="selection-name"></h3>
+          <p id="description"></p>
+          <div id="choices" class="choices" aria-label="세부 보기 선택"></div>
+          <button id="angle" type="button" class="angle">다른 각도 보기</button>
+          <button id="pause" type="button" class="angle" hidden>움직임 멈추기</button>
+          <p id="note" class="note"></p>
+        </aside>
+      </div>
+    </section>
+    <p class="footnote">무늬와 부위는 제작 모델의 렌더 이미지이며, 움직임은 Blender에서 제작한 애니메이션 미리보기입니다.</p>
+  </main>
+  <script src="app.js" defer></script>
+</body>
+</html>

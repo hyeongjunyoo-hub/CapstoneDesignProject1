@@ -1,0 +1,560 @@
+[
+  {
+    "id": "c1",
+    "name": "Footballfish",
+    "regions": "몸통 · 발광 유인구 · 입 안 · 이빨 · 눈 · 지느러미 · 배쪽 부착체",
+    "route": "벽 기준 가로 700cm · 상하 42cm · 기본 주기 48.0초 (생물 중심 기준)",
+    "looks": [
+      {
+        "src": "assets/8d51c64aa88bc3de5343.webp",
+        "name": "정동석결"
+      },
+      {
+        "src": "assets/a5aeb381219e1d9448db.webp",
+        "name": "용비늘칠보"
+      },
+      {
+        "src": "assets/84220180e7de0c02cbe6.webp",
+        "name": "심해번개"
+      },
+      {
+        "src": "assets/11580b86cbacf8865fa6.webp",
+        "name": "석류석삼엽"
+      }
+    ],
+    "motion": [
+      {
+        "src": "assets/a19c3fde302adc6d4e86.webp",
+        "name": "제자리 유영 · 동작 검토"
+      },
+      {
+        "src": "assets/10124a6c86b4c1524014.webp",
+        "name": "공간 이동 · 제작 당시 경로"
+      }
+    ],
+    "otherLooks": [
+      {
+        "src": "assets/0cb5d74c4affce1161da.webp",
+        "name": "정동석결"
+      },
+      {
+        "src": "assets/8f6e1216323089604647.webp",
+        "name": "용비늘칠보"
+      },
+      {
+        "src": "assets/3c2490062cb7ecc1679d.webp",
+        "name": "심해번개"
+      },
+      {
+        "src": "assets/38eb6f3b2db55dc6a776.webp",
+        "name": "석류석삼엽"
+      }
+    ],
+    "regionViews": [
+      {
+        "src": "assets/031c1350f14c9fa6c636.webp",
+        "name": "기본 각도"
+      },
+      {
+        "src": "assets/b1ee2f188f0a751bc40c.webp",
+        "name": "다른 각도"
+      }
+    ]
+  },
+  {
+    "id": "c2",
+    "name": "Dumbo",
+    "regions": "머리·외투막 · 귀지느러미 · 팔 사이 물갈퀴 · 팔·끝 · 눈",
+    "route": "벽 기준 가로 78cm · 상하 17cm · 기본 주기 21.0초 (생물 중심 기준)",
+    "looks": [
+      {
+        "src": "assets/ee447e3e45a07e66b3b9.webp",
+        "name": "캐시미어곡옥"
+      },
+      {
+        "src": "assets/a1db5eda02f3be68587c.webp",
+        "name": "구리빛고사리"
+      },
+      {
+        "src": "assets/d492126577a069c23c84.webp",
+        "name": "난초꽃주름"
+      },
+      {
+        "src": "assets/6fde13e2aa797b999e96.webp",
+        "name": "코발트매듭"
+      }
+    ],
+    "motion": [
+      {
+        "src": "assets/05b0c2ab1453a513dc91.webp",
+        "name": "제자리 유영 · 동작 검토"
+      },
+      {
+        "src": "assets/15de033a592c5884dfff.webp",
+        "name": "공간 이동 · 제작 당시 경로"
+      }
+    ],
+    "otherLooks": [
+      {
+        "src": "assets/3922d16ee82137418900.webp",
+        "name": "캐시미어곡옥"
+      },
+      {
+        "src": "assets/3df83f199a28d80ef4d3.webp",
+        "name": "구리빛고사리"
+      },
+      {
+        "src": "assets/7715cd6a6fc64c72b96c.webp",
+        "name": "난초꽃주름"
+      },
+      {
+        "src": "assets/2a69ef38d6452b329adc.webp",
+        "name": "코발트매듭"
+      }
+    ],
+    "regionViews": [
+      {
+        "src": "assets/7c8172c38815dccfca57.webp",
+        "name": "기본 각도"
+      },
+      {
+        "src": "assets/93eba144262c809b6233.webp",
+        "name": "다른 각도"
+      }
+    ]
+  },
+  {
+    "id": "c3",
+    "name": "AlienFish",
+    "regions": "중앙 몸통 · 앞쪽 머리 · 뒤쪽 부채막 · 긴 실 모양 돌기 · 짧은 측면 돌기",
+    "route": "벽 기준 가로 310cm · 상하 35cm · 기본 주기 35.0초 (생물 중심 기준)",
+    "looks": [
+      {
+        "src": "assets/f36edbd3f029e63e22b4.webp",
+        "name": "프리즘파편"
+      },
+      {
+        "src": "assets/d003729e3896cbd9daa2.webp",
+        "name": "플라스마미로"
+      },
+      {
+        "src": "assets/48bb3666051556d9a62c.webp",
+        "name": "루비회로"
+      },
+      {
+        "src": "assets/2efec9022ae615153ccd.webp",
+        "name": "자외선부채"
+      }
+    ],
+    "motion": [
+      {
+        "src": "assets/5564d528c099608d4d86.webp",
+        "name": "제자리 유영 · 동작 검토"
+      },
+      {
+        "src": "assets/78948d5d8c113da1ec28.webp",
+        "name": "공간 이동 · 제작 당시 경로"
+      }
+    ],
+    "otherLooks": [
+      {
+        "src": "assets/2c0fe51c0fa345bc2272.webp",
+        "name": "프리즘파편"
+      },
+      {
+        "src": "assets/a6e8fa79384a4e70a7e5.webp",
+        "name": "플라스마미로"
+      },
+      {
+        "src": "assets/0f7a9e100b4b22d1de87.webp",
+        "name": "루비회로"
+      },
+      {
+        "src": "assets/f814fef5f1b33e6835d6.webp",
+        "name": "자외선부채"
+      }
+    ],
+    "regionViews": [
+      {
+        "src": "assets/d6938c62bc6aaaaed52c.webp",
+        "name": "기본 각도"
+      },
+      {
+        "src": "assets/77574317e41ffbd06c0a.webp",
+        "name": "다른 각도"
+      }
+    ]
+  },
+  {
+    "id": "c4",
+    "name": "Jellyfish Moon",
+    "regions": "우산 윗면 · 우산 테두리 · 우산 안쪽 · 촉수 뿌리 · 촉수 끝",
+    "route": "벽 기준 가로 0cm · 상하 20cm · 기본 주기 3.4초 (생물 중심 기준)",
+    "looks": [
+      {
+        "src": "assets/d9f914c2c2d5ee6e9e09.webp",
+        "name": "유리왕관"
+      },
+      {
+        "src": "assets/fa8a86693e9e73aaf652.webp",
+        "name": "태양코로나"
+      },
+      {
+        "src": "assets/53c66891ae20803bf4a3.webp",
+        "name": "빙하꽃"
+      },
+      {
+        "src": "assets/9da8c0545a87e0c2a5bf.webp",
+        "name": "오팔나선"
+      }
+    ],
+    "motion": [
+      {
+        "src": "assets/254f902df192bb03390b.webp",
+        "name": "제자리 유영 · 동작 검토"
+      },
+      {
+        "src": "assets/6a1e5f24bb19d502050a.webp",
+        "name": "공간 이동 · 제작 당시 경로"
+      }
+    ],
+    "otherLooks": [
+      {
+        "src": "assets/d1304456e193296a3a1e.webp",
+        "name": "유리왕관"
+      },
+      {
+        "src": "assets/98235425c511c7c378f4.webp",
+        "name": "태양코로나"
+      },
+      {
+        "src": "assets/152edf71927f814629e9.webp",
+        "name": "빙하꽃"
+      },
+      {
+        "src": "assets/73cb72fcae5e75366564.webp",
+        "name": "오팔나선"
+      }
+    ],
+    "regionViews": [
+      {
+        "src": "assets/0f2db51386f088657618.webp",
+        "name": "기본 각도"
+      },
+      {
+        "src": "assets/5317046bbdf392cac12d.webp",
+        "name": "다른 각도"
+      }
+    ]
+  },
+  {
+    "id": "c5",
+    "name": "Deep Creature 002",
+    "regions": "가슴·등 · 머리 · 다리 뿌리 · 다리 끝의 노 · 뒤쪽 지느러미",
+    "route": "벽 기준 가로 150cm · 상하 0cm · 기본 주기 36.0초 (생물 중심 기준 · 보행 높이는 현장 지형을 따름)",
+    "looks": [
+      {
+        "src": "assets/783292532e7624123e1f.webp",
+        "name": "공작석수지상"
+      },
+      {
+        "src": "assets/0854b5ee433704d15e09.webp",
+        "name": "산호직금"
+      },
+      {
+        "src": "assets/91ae4a8dd7768d15959a.webp",
+        "name": "반딧불등롱"
+      },
+      {
+        "src": "assets/5033344716240059bfd9.webp",
+        "name": "잿불모자이크"
+      }
+    ],
+    "motion": [
+      {
+        "src": "assets/461ee457f1c9cad6ffec.webp",
+        "name": "제자리 보행 · 동작 검토"
+      },
+      {
+        "src": "assets/5175a0190fcfbcfe16ec.webp",
+        "name": "바닥 이동 · 경로 검토"
+      }
+    ],
+    "otherLooks": [
+      {
+        "src": "assets/b0de8f83653383739b75.webp",
+        "name": "공작석수지상"
+      },
+      {
+        "src": "assets/8b352a49b413c42f52de.webp",
+        "name": "산호직금"
+      },
+      {
+        "src": "assets/79020064cf1945f2eecc.webp",
+        "name": "반딧불등롱"
+      },
+      {
+        "src": "assets/c3ae90704cb0fc145e9a.webp",
+        "name": "잿불모자이크"
+      }
+    ],
+    "regionViews": [
+      {
+        "src": "assets/a3bf28935623156bdade.webp",
+        "name": "기본 각도"
+      },
+      {
+        "src": "assets/7d4776ee6d97db8763a1.webp",
+        "name": "다른 각도"
+      }
+    ]
+  },
+  {
+    "id": "c6",
+    "name": "Deep Creature 006",
+    "regions": "둥근 외피 · 외피 아래쪽 · 외피 가장자리 · 한 쌍의 돌기 · 돌기 끝",
+    "route": "벽 기준 가로 500cm · 상하 65cm · 기본 주기 44.0초 (생물 중심 기준)",
+    "looks": [
+      {
+        "src": "assets/d6fcd1a690a69385db72.webp",
+        "name": "사프란꽃술"
+      },
+      {
+        "src": "assets/3069ab9969a30ebfa9c6.webp",
+        "name": "청금석간섭"
+      },
+      {
+        "src": "assets/3d27f98e577e28ff9753.webp",
+        "name": "자홍산호가지"
+      },
+      {
+        "src": "assets/98012f9b2f3f3d2e87d5.webp",
+        "name": "비취세로홈"
+      }
+    ],
+    "motion": [
+      {
+        "src": "assets/f64fe2777148645cfeb6.webp",
+        "name": "제자리 유영 · 동작 검토"
+      },
+      {
+        "src": "assets/320b6ad583c96d11df41.webp",
+        "name": "공간 이동 · 제작 당시 경로"
+      }
+    ],
+    "otherLooks": [
+      {
+        "src": "assets/252e220de07a89a61c4a.webp",
+        "name": "사프란꽃술"
+      },
+      {
+        "src": "assets/ebee782f14504353ba6c.webp",
+        "name": "청금석간섭"
+      },
+      {
+        "src": "assets/9b4fcb3bca7a43d9ef10.webp",
+        "name": "자홍산호가지"
+      },
+      {
+        "src": "assets/8209a13e32671686f326.webp",
+        "name": "비취세로홈"
+      }
+    ],
+    "regionViews": [
+      {
+        "src": "assets/963d8416ea23de06e098.webp",
+        "name": "기본 각도"
+      },
+      {
+        "src": "assets/c0913dd780a62eca0ea6.webp",
+        "name": "다른 각도"
+      }
+    ]
+  },
+  {
+    "id": "c7",
+    "name": "Deep Creature 007",
+    "regions": "등껍질 판 · 앞몸 · 옆 막지느러미 · 배면 · 뒤쪽 꼬리",
+    "route": "벽 기준 가로 125cm · 상하 22cm · 기본 주기 27.0초 (생물 중심 기준)",
+    "looks": [
+      {
+        "src": "assets/1d35a1922c9c0b5d7881.webp",
+        "name": "자개간섭결"
+      },
+      {
+        "src": "assets/16ada5e167054e1f9a3c.webp",
+        "name": "청화구름"
+      },
+      {
+        "src": "assets/3bc8cf7c78d7c99ff4dc.webp",
+        "name": "주사전각"
+      },
+      {
+        "src": "assets/90803f4d645b89036de0.webp",
+        "name": "감람석깃털"
+      }
+    ],
+    "motion": [
+      {
+        "src": "assets/d45931c91ddbd49e8db0.webp",
+        "name": "제자리 유영 · 동작 검토"
+      },
+      {
+        "src": "assets/a9ab95a75a49f5c584a7.webp",
+        "name": "공간 이동 · 제작 당시 경로"
+      }
+    ],
+    "otherLooks": [
+      {
+        "src": "assets/8532e226a065de011af3.webp",
+        "name": "자개간섭결"
+      },
+      {
+        "src": "assets/444e0c751aabd0b048c0.webp",
+        "name": "청화구름"
+      },
+      {
+        "src": "assets/cf3cb89a6254a5f6a9df.webp",
+        "name": "주사전각"
+      },
+      {
+        "src": "assets/eb8dc6943549200e4c0d.webp",
+        "name": "감람석깃털"
+      }
+    ],
+    "regionViews": [
+      {
+        "src": "assets/bb02014a54a55740ed3f.webp",
+        "name": "기본 각도"
+      },
+      {
+        "src": "assets/4f377f5f80a2423fd833.webp",
+        "name": "다른 각도"
+      }
+    ]
+  },
+  {
+    "id": "c8",
+    "name": "Deep Creature 008",
+    "regions": "몸통·중앙 능선 · 양쪽 날개 윗면 · 양쪽 날개 아랫면 · 날개 앞 가장자리 · 날개 뒤 가장자리",
+    "route": "벽 기준 가로 870cm · 상하 46cm · 기본 주기 58.0초 (생물 중심 기준)",
+    "looks": [
+      {
+        "src": "assets/e73feb293b61d2bedea3.webp",
+        "name": "물총새깃결"
+      },
+      {
+        "src": "assets/b8a5ec9814101303d836.webp",
+        "name": "토파즈나방눈"
+      },
+      {
+        "src": "assets/f47891d8e99cef07d556.webp",
+        "name": "연날개세공"
+      },
+      {
+        "src": "assets/ba30b18cce843f0bc966.webp",
+        "name": "붓꽃주름"
+      }
+    ],
+    "motion": [
+      {
+        "src": "assets/36bae12ff868869b359e.webp",
+        "name": "제자리 유영 · 동작 검토"
+      },
+      {
+        "src": "assets/d158168400c30e96e3be.webp",
+        "name": "공간 이동 · 제작 당시 경로"
+      }
+    ],
+    "otherLooks": [
+      {
+        "src": "assets/d2933df34fa8a495455e.webp",
+        "name": "물총새깃결"
+      },
+      {
+        "src": "assets/c540ff35157f4214fbba.webp",
+        "name": "토파즈나방눈"
+      },
+      {
+        "src": "assets/cf5897f478568dca1db1.webp",
+        "name": "연날개세공"
+      },
+      {
+        "src": "assets/3ccd157bd94432d891e7.webp",
+        "name": "붓꽃주름"
+      }
+    ],
+    "regionViews": [
+      {
+        "src": "assets/e1e5ade98142b208d6d9.webp",
+        "name": "기본 각도"
+      },
+      {
+        "src": "assets/8a94e663b0440af7555b.webp",
+        "name": "다른 각도"
+      }
+    ]
+  },
+  {
+    "id": "c9",
+    "name": "Deep Creature 011",
+    "regions": "몸통 · 세 겹 아가미막 · 가슴지느러미 · 꼬리자루·꼬리지느러미 · 배면 · 눈·입 주변",
+    "route": "벽 기준 가로 900cm · 상하 32cm · 기본 주기 92.0초 (생물 중심 기준)",
+    "looks": [
+      {
+        "src": "assets/b1ecbb47f128402b9fee.webp",
+        "name": "남청 진주층"
+      },
+      {
+        "src": "assets/047116ad87c1cd97d2f9.webp",
+        "name": "은빙 균열"
+      },
+      {
+        "src": "assets/56ed6fa7b466e620af7c.webp",
+        "name": "석류 비단"
+      },
+      {
+        "src": "assets/7fe1b909e782950b0169.webp",
+        "name": "공작 오팔"
+      }
+    ],
+    "motion": [
+      {
+        "src": "assets/0f6205eecc3e8dfd681a.webp",
+        "name": "제자리 유영 · 4초"
+      },
+      {
+        "src": "assets/711de35a77fe0addf005.webp",
+        "name": "공간 이동 · 92초 (실제 속도)"
+      }
+    ],
+    "otherLooks": [
+      {
+        "src": "assets/bd5e3d2869a49676fb8d.webp",
+        "name": "남청 진주층"
+      },
+      {
+        "src": "assets/4065c81ed99930ada921.webp",
+        "name": "은빙 균열"
+      },
+      {
+        "src": "assets/1ab60aabd79d13feb3ee.webp",
+        "name": "석류 비단"
+      },
+      {
+        "src": "assets/38eb36d6987ec3db5dd1.webp",
+        "name": "공작 오팔"
+      }
+    ],
+    "regionViews": [
+      {
+        "src": "assets/d21dc90f13170094b06b.webp",
+        "name": "기본 각도"
+      },
+      {
+        "src": "assets/363045d2fee616c6e419.webp",
+        "name": "다른 각도"
+      }
+    ]
+  }
+]

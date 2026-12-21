@@ -1,0 +1,70 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><title>생물 부위 편집</title>
+<style>*{box-sizing:border-box}body{margin:2em auto;max-width:1100px;padding:0 18px;background:#14202b;color:#f2f5f6;font:16px/1.6 system-ui}h1{font-size:1.6rem}main{display:flex;flex-wrap:wrap;gap:12px}canvas{width:min(450px,100%);touch-action:none;background:#293644}button,select{font:inherit;padding:4px 8px}label{display:inline-block;margin:5px}#status{color:#ffdb91}</style>
+<h1>생물 부위 확인</h1><p>왼쪽 모델은 드래그로 회전하고 스크롤로 확대할 수 있습니다. 확대해서 머리와 가는 부속지 경계를 확인하세요. 칠하기를 선택하면 모델이나 오른쪽 UV 표면에 직접 칠할 수 있습니다. 같은 슬롯에서 UV가 겹치는 면은 함께 바뀝니다. 파란 부위에는 원본 발광 맵의 밝기가 적용됩니다.</p>
+<label>도구 <select id="tool"><option>회전</option><option>칠하기</option></select></label>
+<label>부위 <select id="role"><option>빨강 · 몸통 / 주 표면</option><option>초록 · 지느러미 / 부속지</option><option>파랑 · 원본 발광 기관</option><option>회색 · 원본 유지</option></select></label>
+<label>붓 크기 <input id="brush" type="range" min="2" max="45" value="9"></label>
+<label>슬롯 <select id="slot"></select></label><button id="fill">선택 슬롯 전체 칠하기</button> <button id="undo">되돌리기</button>
+<main><canvas id="model" width="600" height="600"></canvas><canvas id="atlas" width="512" height="512"></canvas></main>
+<button id="send" disabled>터미널로 보내기</button> <span id="status">모델을 여는 중…</span>
+<script type="module">
+const el=id=>document.getElementById(id), model=el('model'), atlas=el('atlas'), ctx=atlas.getContext('2d'),status=el('status');
+const gl=model.getContext('webgl',{antialias:false,preserveDrawingBuffer:true});
+const parts=[],palette=[[255,0,0],[0,255,0],[0,0,255],[0,0,0]],history=[];
+let yaw=.6,pitch=-.28,zoom=1,drag=null;
+function shader(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s}
+async function start(){
+if(!gl)throw Error('3D 표시에 WebGL이 필요합니다.');
+const program=gl.createProgram();
+gl.attachShader(program,shader(gl.VERTEX_SHADER,`attribute vec3 pos;attribute vec2 coords;uniform vec2 angle;uniform float zoom;varying vec2 uv;
+void main(){float c=cos(angle.x),s=sin(angle.x),a=cos(angle.y),b=sin(angle.y);
+vec3 p=vec3(c*pos.x+s*pos.y,-s*pos.x+c*pos.y,pos.z);
+gl_Position=vec4(.78*zoom*p.x,.78*zoom*(a*p.z+b*p.y),.45*(a*p.y-b*p.z),1.);uv=coords;}`));
+gl.attachShader(program,shader(gl.FRAGMENT_SHADER,`precision highp float;varying vec2 uv;uniform sampler2D mask;uniform sampler2D base;uniform float pick;uniform float idx;
+void main(){vec2 t=vec2(fract(uv.x),1.-fract(uv.y));vec3 m=texture2D(mask,t).rgb;
+gl_FragColor=pick>.5?vec4(t,idx/255.,1.):vec4(texture2D(base,t).rgb*.35+m*.64+.04,1.);}`));
+gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error('모델 표시 준비 실패');
+gl.useProgram(program);const loc=n=>gl.getUniformLocation(program,n);
+gl.uniform1i(loc('mask'),0);gl.uniform1i(loc('base'),1);
+const position=gl.getAttribLocation(program,'pos'),uv=gl.getAttribLocation(program,'coords');
+gl.enableVertexAttribArray(position);gl.enableVertexAttribArray(uv);gl.enable(gl.DEPTH_TEST);gl.disable(gl.DITHER);
+const S=512, tex=()=>{let t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);for(const k of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE);for(const k of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,k,gl.NEAREST);return t};
+async function pixels(url){if(!url)return null;const img=await createImageBitmap(await (await fetch(url)).blob());const c=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d');g.drawImage(img,0,0,S,S);img.close();return g.getImageData(0,0,S,S)}
+const slots=await(await fetch('/slots')).json();
+const names=await(await fetch('/roles')).json();
+names.forEach((name,i)=>el('role').options[i].text=['빨강','초록','파랑','회색'][i]+' · '+name);
+function upload(p){const rgba=new Uint8Array(S*S*4);for(let i=0;i<p.ids.length;i++){rgba.set(palette[p.ids[i]],i*4);rgba[i*4+3]=255}
+gl.bindTexture(gl.TEXTURE_2D,p.mask);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,S,S,0,gl.RGBA,gl.UNSIGNED_BYTE,rgba)}
+for(const [i,s] of slots.entries()){
+const [base,em,shell,old]=await Promise.all([s.base,s.emission,s.shell,s.old].map(pixels));
+const geom=new Float32Array(await(await fetch('/mesh'+i)).arrayBuffer());
+const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,geom,gl.STATIC_DRAW);
+const ids=new Uint8Array(S*S);const def=/eye|teeth|mouth|inside|male/i.test(s.name)?3:/fin|tentacl|web|ear|wing/i.test(s.name)?1:0;
+for(let j=0;j<ids.length;j++){const k=j*4;ids[j]=old?(old.data[k]>127?0:old.data[k+1]>127?1:old.data[k+2]>127?2:3):
+ shell&&shell.data[k]>127?3:def===3?3:em&&Math.max(...em.data.subarray(k,k+3))>96?2:def}
+if(s.finFaces && !old && def===0){
+const faces=new Float32Array(await(await fetch(s.finFaces)).arrayBuffer());
+const stencil=document.createElement('canvas');stencil.width=stencil.height=S;
+const g=stencil.getContext('2d');g.fillStyle='#fff';g.beginPath();
+for(let k=0;k<faces.length;k+=6){g.moveTo(S*faces[k],S*(1-faces[k+1]));g.lineTo(S*faces[k+2],S*(1-faces[k+3]));g.lineTo(S*faces[k+4],S*(1-faces[k+5]));g.closePath();
+if(k%1536===1530){g.fill();g.beginPath()}}
+g.fill();const alpha=g.getImageData(0,0,S,S).data;
+for(let j=0;j<ids.length;j++)if(ids[j]===0 && alpha[4*j+3]>127)ids[j]=1;
+}
+const p={ids,buf,n:geom.length/5,base,mask:tex(),baseTex:tex()};gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,base);parts.push(p);upload(p);el('slot').add(new Option(s.name,i))}
+function draw(pick=false){gl.clearColor(.13,.18,.23,pick?0:1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform2f(loc('angle'),yaw,pitch);gl.uniform1f(loc('zoom'),zoom);gl.uniform1f(loc('pick'),+pick);
+parts.forEach((p,i)=>{gl.uniform1f(loc('idx'),i);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,p.mask);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,p.baseTex);gl.bindBuffer(gl.ARRAY_BUFFER,p.buf);gl.vertexAttribPointer(position,3,gl.FLOAT,false,20,0);gl.vertexAttribPointer(uv,2,gl.FLOAT,false,20,12);gl.drawArrays(gl.TRIANGLES,0,p.n)})}
+function refresh(){const p=parts[el('slot').selectedIndex],im=new ImageData(S,S);for(let i=0;i<p.ids.length;i++){for(let k=0;k<3;k++)im.data[4*i+k]=p.base.data[4*i+k]*.4+palette[p.ids[i]][k]*.6;im.data[4*i+3]=255}ctx.putImageData(im,0,0);draw()}
+function snapshot(){history.push(parts.map(p=>p.ids.slice()));if(history.length>8)history.shift()}
+function paint(e){const c=e.currentTarget,r=c.getBoundingClientRect();let x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+if(c===model){draw(true);const a=new Uint8Array(4);gl.readPixels(Math.min(599,Math.max(0,Math.floor(x*600))),Math.min(599,Math.max(0,599-Math.floor(y*600))),1,1,gl.RGBA,gl.UNSIGNED_BYTE,a);if(!a[3]){draw();return}x=a[0]/255;y=a[1]/255;el('slot').selectedIndex=a[2]}
+const p=parts[el('slot').selectedIndex],radius=+el('brush').value;x*=S;y*=S;
+for(let j=Math.max(0,Math.floor(y-radius));j<Math.min(S,y+radius);j++)for(let i=Math.max(0,Math.floor(x-radius));i<Math.min(S,x+radius);i++)if((x-i)**2+(y-j)**2<=radius**2)p.ids[j*S+i]=el('role').selectedIndex;upload(p);refresh()}
+for(const c of [model,atlas]){c.onpointerdown=e=>{drag=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId);if(el('tool').selectedIndex){snapshot();paint(e)}};c.onpointermove=e=>{if(!drag)return;if(el('tool').selectedIndex)paint(e);else if(c===model){yaw+=(e.clientX-drag[0])*.012;pitch+=(e.clientY-drag[1])*.012;draw()}drag=[e.clientX,e.clientY]};c.onpointerup=c.onpointercancel=()=>drag=null}
+model.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.65,Math.min(3,zoom*Math.exp(-e.deltaY*.002)));draw()},{passive:false});
+el('slot').onchange=refresh;el('fill').onclick=()=>{snapshot();const p=parts[el('slot').selectedIndex];p.ids.fill(el('role').selectedIndex);upload(p);refresh()};
+el('undo').onclick=()=>{const v=history.pop();if(v){parts.forEach((p,i)=>{p.ids=v[i];upload(p)});refresh()}};
+refresh();el('send').disabled=false;status.textContent=slots.some(s=>s.estimated && !s.old)?'초록 부위는 모델의 돌출된 부분을 기준으로 추정했습니다. 돌려 보고 몸통과 부속지의 경계를 고쳐 주세요.':parts.some(p=>p.ids.includes(1))?'후보 경계를 확인하고 필요한 부분을 칠하세요.':'초기 지도에 초록 부위가 없습니다. 별도로 꾸밀 부속지가 있으면 선택해 칠하세요.';
+el('send').onclick=async()=>{try{const r=await fetch('/submit',{method:'POST',headers:{'Content-Type':'application/octet-stream'},body:new Blob(parts.map(p=>p.ids))});if(!r.ok)throw Error();status.textContent='보냈습니다. 터미널에 확인을 입력하세요.'}catch{status.textContent='전송 실패. 터미널에서 편집기를 다시 열어 주세요.'}}
+}start().catch(e=>status.textContent=e.message);
+</script></html>
